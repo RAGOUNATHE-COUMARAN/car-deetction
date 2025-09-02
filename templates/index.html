@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RagouPlate Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">🚗 RagouPlate Number Plate Detection</h1>
+
+    <!-- Upload Card -->
+    <div class="card upload-card">
+      <h2>Upload Vehicle Image</h2>
+      <input type="file" id="imageUpload" accept="image/*" />
+      <button id="detectBtn" class="btn-primary">🔍 Detect Plate</button>
+    </div>
+
+    <!-- Results Card -->
+    <div class="card results-card hidden" id="resultsCard">
+      <h2>Detection Results</h2>
+      <img id="resultImage" alt="Detected Plate" />
+      <p><b>Plate:</b> <span id="plateNumber">-</span></p>
+      <p><b>Status:</b> <span id="status">-</span></p>
+      <div id="userDetails" class="hidden">
+        <p><b>Name:</b> <span id="userName"></span></p>
+        <p><b>Phone:</b> <span id="userPhone"></span></p>
+        <p><b>Email:</b> <span id="userEmail"></span></p>
+      </div>
+    </div>
+
+    <!-- Save Card -->
+    <div class="card save-card hidden" id="saveCard">
+      <h2>Save User Details</h2>
+      <input type="text" id="name" placeholder="Enter Name" />
+      <input type="text" id="phone" placeholder="Enter Phone" />
+      <input type="email" id="email" placeholder="Enter Email" />
+      <button id="saveBtn" class="btn-success">💾 Save Details</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
